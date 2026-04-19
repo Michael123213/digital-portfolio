@@ -13,10 +13,11 @@ export default function Navbar() {
   }, [])
 
   const navItems = [
-    { name: 'About', id: 'about' },
-    { name: 'Projects', id: 'projects' },
+    { name: 'About', id: 'hero' },
     { name: 'Experience', id: 'experience' },
+    { name: 'Projects', id: 'projects' },
     { name: 'Skills', id: 'skills' },
+    { name: 'Achievements', id: 'leadership' },
     { name: 'Contact', id: 'contact' },
   ]
 

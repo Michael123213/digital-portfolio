@@ -109,7 +109,7 @@ export default function Hero() {
   }
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050508] px-6 py-24 snap-start scroll-mt-0">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050508] px-6 py-24 snap-start scroll-mt-0">
       {/* Constellation background - brighter and denser */}
       <motion.div
         initial={{ opacity: 0 }}

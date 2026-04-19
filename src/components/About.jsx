@@ -74,7 +74,7 @@ export default function About() {
   const [activeTab, setActiveTab] = useState('education')
 
   return (
-    <section id="about" className="relative py-32 px-6 bg-[#0a0a0f] md:py-40 snap-start scroll-mt-0">
+    <section id="leadership" className="relative bg-[#050508] px-6 py-32 md:py-40 snap-start scroll-mt-0">
       <div className="max-w-5xl mx-auto relative z-10">
 
         {/* Section Header */}
@@ -88,11 +88,11 @@ export default function About() {
           <div className="mb-5 flex items-center gap-5">
             <div className="h-[2px] w-14 bg-gradient-to-r from-blue-500/50 to-transparent animate-pulse-accent" />
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-slate-500">
-              Background
+              Achievements
             </span>
           </div>
           <h2 className="font-['Space_Grotesk'] text-5xl md:text-7xl font-bold leading-[0.92] tracking-tight">
-            <span className="bg-gradient-to-r from-white via-slate-300 to-slate-500 bg-clip-text text-transparent">ABOUT ME</span>
+            LEADERSHIP & <span className="bg-gradient-to-r from-white via-slate-300 to-slate-500 bg-clip-text text-transparent">AWARDS</span>
           </h2>
         </motion.div>
 
