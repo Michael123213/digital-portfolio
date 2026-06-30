@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-export default function ConstellationBackground({ density = 'sparse', showMeteors = false, opacity = 0.7 }) {
+export default function ConstellationBackground({ density = 'sparse', showMeteors = false, showLines = false, lineColor = '147, 197, 253', opacity = 0.7 }) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
@@ -55,6 +55,27 @@ export default function ConstellationBackground({ density = 'sparse', showMeteor
     // Animation loop
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+      // Draw connections between nearby stars
+      if (showLines) {
+        const threshold = 130
+        for (let i = 0; i < stars.length; i++) {
+          for (let j = i + 1; j < stars.length; j++) {
+            const dx = stars[i].x - stars[j].x
+            const dy = stars[i].y - stars[j].y
+            const dist = Math.sqrt(dx * dx + dy * dy)
+            if (dist < threshold) {
+              const lineOpacity = (1 - dist / threshold) * 0.18 * opacity
+              ctx.beginPath()
+              ctx.strokeStyle = `rgba(${lineColor}, ${lineOpacity})`
+              ctx.lineWidth = 0.5
+              ctx.moveTo(stars[i].x, stars[i].y)
+              ctx.lineTo(stars[j].x, stars[j].y)
+              ctx.stroke()
+            }
+          }
+        }
+      }
 
       // Draw and animate stars
       stars.forEach(star => {

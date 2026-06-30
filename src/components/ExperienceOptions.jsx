@@ -8,7 +8,7 @@ const experiences = [
     company: 'Abigail Miller Law Office',
     role: 'Solo Front-End Developer / UI/UX Designer',
     location: 'Cebu City',
-    period: '2026 – Present',
+    period: '2026',
     type: 'Full-time',
     details: ['Developed responsive interfaces for legal service platforms', 'Built reusable components for inquiries', 'Integrated AI-assisted features'],
   },

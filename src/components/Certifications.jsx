@@ -1,56 +1,144 @@
 import { motion } from 'motion/react'
-import { CheckCircle2 } from 'lucide-react'
+import { Calendar, Lightbulb, Bot } from 'lucide-react'
+import ConstellationBackground from './ConstellationBackground'
+
+const trainings = [
+  {
+    title: "DOST's Scholars Technopreneurship Training Program",
+    issuer: 'DOST-SEI',
+    period: '6 months',
+    color: 'blue',
+    accentText: 'text-blue-400',
+    accentBorder: 'border-blue-500/30',
+    dotColor: 'bg-blue-500',
+    lineColor: 'from-blue-500/60',
+    Icon: Lightbulb,
+    description:
+      'Completed a six-month innovation and technology-based project development program hosted by DOST-SEI. Participated in networking and learning sessions with industry leaders and investors from TEASK, ADABIOTECH, and LiveANest Philippines.',
+    tags: ['Technopreneurship', 'Innovation', 'Project Development', 'Industry Networking'],
+  },
+  {
+    title: 'AI Users Training NCIII',
+    issuer: 'TESDA / ADVANCE by StackTrek',
+    period: '2026 — 5-day intensive',
+    color: 'purple',
+    accentText: 'text-purple-400',
+    accentBorder: 'border-purple-500/30',
+    dotColor: 'bg-purple-500',
+    lineColor: 'from-purple-500/60',
+    Icon: Bot,
+    description:
+      'Completed a TESDA Advanced training program focused on AI automation, generative AI tools, and the implementation of practical AI workflows — covering real-world use cases with modern AI platforms.',
+    tags: ['AI Automation', 'Generative AI', 'Activepieces', 'Workflow Automation', 'TESDA NCIII'],
+  },
+]
 
 export default function Certifications() {
-  const certifications = [
-    "DOST SEI Scholarship 6-Month Training Program in ICT",
-    "ALLIANCE PH JUMPSTART PROGRAM - Software Development",
-    "AI-Integrated Smart Recycling System - Lead Engineer",
-    "HelmetVault IoT Secure Locker System Development",
-    "Manual QA & Testing Professional",
-    "Front-End UI/UX Design & Development"
-  ]
-
   return (
-    <section className="relative py-32 px-6 bg-gradient-to-b from-[#0a0a0f] via-[#0f0f16]/30 to-[#0a0a0f] md:py-40">
-      <div className="max-w-6xl mx-auto">
+    <section
+      id="training"
+      className="relative bg-[#0a0a0f] px-6 py-32 md:py-40 snap-start scroll-mt-0 overflow-hidden"
+      style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px)', backgroundSize: '32px 32px' }}
+    >
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/4 right-1/3 w-[600px] h-[600px] rounded-full bg-purple-600/[0.07] blur-[140px]" />
+        <div className="absolute bottom-1/3 left-1/4 w-[500px] h-[500px] rounded-full bg-blue-600/[0.05] blur-[120px]" />
+      </div>
+      <div className="absolute inset-0 pointer-events-none">
+        <ConstellationBackground density="sparse" showMeteors={false} showLines={true} lineColor="192, 132, 252" opacity={0.25} />
+      </div>
+      <div className="relative mx-auto max-w-5xl">
+
+        {/* Section header */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-24"
+          transition={{ duration: 0.8 }}
+          className="mb-20"
         >
-          <h2 className="text-5xl md:text-7xl font-bold mb-6">
-            <span className="text-blue-400">Training & Development</span>
+          <div className="mb-5 flex items-center gap-5">
+            <div className="h-[2px] w-14 bg-gradient-to-r from-blue-500/50 to-transparent" />
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-slate-500">
+              Programs & Certifications
+            </span>
+          </div>
+          <h2 className="font-['Space_Grotesk'] text-5xl font-bold leading-[0.92] tracking-tight text-white md:text-7xl">
+            TRAINING &{' '}
+            <span className="bg-gradient-to-r from-white via-slate-300 to-slate-500 bg-clip-text text-transparent">
+              DEVELOPMENT
+            </span>
           </h2>
-          <p className="text-xl text-slate-400">
-            Professional programs and specialized training in technology and software development
-          </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {certifications.map((cert, index) => (
+        {/* Cards */}
+        <div className="grid gap-8 md:grid-cols-2">
+          {trainings.map((item, index) => {
+            const Icon = item.Icon
+            return (
             <motion.div
               key={index}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-              className="border border-white/10 bg-white/[0.05] backdrop-blur-md rounded-lg p-6 text-center hover:border-white/20 hover:bg-white/[0.08] hover:shadow-lg transition-all group relative overflow-hidden"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: index * 0.12 }}
+              className="relative"
             >
-              {/* White gradient top edge */}
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-              <div className="flex flex-col items-center gap-4">
-                <div className="w-10 h-10 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center group-hover:bg-white/15 transition-all">
-                  <CheckCircle2 className="w-6 h-6 text-blue-400" />
+              <div className="absolute -inset-2 rounded-[2.2rem] border border-white/[0.06] bg-white/[0.02] pointer-events-none" />
+              <div className="relative rounded-[2rem] bg-white/[0.05] backdrop-blur-xl border border-white/[0.12] overflow-hidden shadow-2xl h-full">
+                {/* Top accent line */}
+                <div className={`h-px w-full bg-gradient-to-r ${item.lineColor} to-transparent`} />
+                {/* Decorative icon watermark */}
+                <div className="absolute top-6 right-6 pointer-events-none">
+                  <Icon className={`w-28 h-28 ${item.accentText} opacity-[0.07]`} />
                 </div>
-                <p className="text-lg font-semibold text-slate-200 group-hover:text-white transition-colors">
-                  {cert}
-                </p>
+
+                <div className="p-8 flex flex-col gap-6 h-full">
+
+                  {/* Badge */}
+                  <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border ${item.accentBorder} bg-white/[0.03] self-start`}>
+                    <div className={`w-1.5 h-1.5 rounded-full ${item.dotColor}`} />
+                    <span className="text-xs font-bold uppercase tracking-widest text-slate-300">
+                      {item.issuer}
+                    </span>
+                  </div>
+
+                  {/* Title */}
+                  <div>
+                    <h3 className="font-['Space_Grotesk'] text-xl md:text-2xl font-bold text-white leading-snug mb-3">
+                      {item.title}
+                    </h3>
+
+                    <div className="flex items-center gap-2 text-sm text-slate-400">
+                      <Calendar className="w-4 h-4 text-slate-500" />
+                      <span>{item.period}</span>
+                    </div>
+                  </div>
+
+                  {/* Divider */}
+                  <div className="h-px w-full bg-white/[0.06]" />
+
+                  {/* Description */}
+                  <p className="text-[15px] leading-relaxed text-slate-300 flex-1">
+                    {item.description}
+                  </p>
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-2">
+                    {item.tags.map((tag, i) => (
+                      <span
+                        key={i}
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-white/5 border border-white/10"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </motion.div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

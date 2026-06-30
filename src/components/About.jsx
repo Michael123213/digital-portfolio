@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
-import { GraduationCap, Award, Trophy, Users, Medal, CheckCircle2 } from 'lucide-react'
+import { GraduationCap, Award, Trophy, Users, Medal, Calendar } from 'lucide-react'
 
 const tabs = [
   { id: 'education', label: 'Education' },
   { id: 'awards', label: 'Awards & Leadership' },
-  { id: 'certifications', label: 'Certifications' }
+  { id: 'training', label: 'Training & Development' },
 ]
 
 const educationData = [
@@ -14,6 +14,7 @@ const educationData = [
     school: "Cebu Institute of Technology – University",
     period: "2022 - 2026",
     honors: "DOST-SEI Scholar",
+    cumLaude: "Cum Laude",
     description: "Specialized in Network Infrastructure, IoT Systems, and Software Development. Recognized for academic excellence and research contributions in embedded systems and smart technologies."
   }
 ]
@@ -61,13 +62,34 @@ const awardsData = [
   }
 ]
 
-const certificationsData = [
-  { title: "DOST SEI Scholarship", subtitle: "6-Month Training Program in ICT" },
-  { title: "Alliance PH Jumpstart Program", subtitle: "Software Development" },
-  { title: "AI-Integrated Smart Recycling System", subtitle: "Lead Engineer" },
-  { title: "HelmetVault IoT Secure Locker System", subtitle: "System Development" },
-  { title: "Manual QA & Testing Professional", subtitle: "Quality Assurance" },
-  { title: "Front-End UI/UX Design & Development", subtitle: "Web Development" },
+
+const trainingData = [
+  {
+    title: "DOST's Scholars Technopreneurship Training Program",
+    issuer: 'DOST-SEI',
+    period: '6 months',
+    accentText: 'text-blue-400',
+    accentBorder: 'border-blue-500/30',
+    dotColor: 'bg-blue-500',
+    accentLine: 'via-blue-500/20',
+    borderHover: 'hover:border-blue-500/30',
+    description:
+      'Completed a six-month innovation and technology-based project development program hosted by DOST-SEI. Participated in networking and learning sessions with industry leaders and investors from TEASK, ADABIOTECH, and LiveANest Philippines.',
+    tags: ['Technopreneurship', 'Innovation', 'Project Development', 'Industry Networking'],
+  },
+  {
+    title: 'AI Users Training NCIII',
+    issuer: 'TESDA / ADVANCE by StackTrek',
+    period: '2026 — 5-day intensive',
+    accentText: 'text-purple-400',
+    accentBorder: 'border-purple-500/30',
+    dotColor: 'bg-purple-500',
+    accentLine: 'via-purple-500/20',
+    borderHover: 'hover:border-purple-500/30',
+    description:
+      'Completed a TESDA Advanced training program focused on AI automation, generative AI tools, and the implementation of practical AI workflows — covering real-world use cases with modern AI platforms.',
+    tags: ['AI Automation', 'Generative AI', 'Activepieces', 'Workflow Automation', 'TESDA NCIII'],
+  },
 ]
 
 export default function About() {
@@ -146,16 +168,23 @@ export default function About() {
                       <div className="relative border border-white/10 bg-white/[0.03] backdrop-blur-xl rounded-2xl p-8 md:p-10 overflow-hidden group shadow-2xl">
                         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/30 to-transparent" />
 
-                        {/* Top row: icon + honors badge */}
+                        {/* Top row: icon + badges */}
                         <div className="flex items-start justify-between gap-4 mb-6">
                           <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-500">
                             <GraduationCap className="w-7 h-7 text-blue-400" />
                           </div>
-                          {edu.honors && (
-                            <span className="inline-block text-xs font-bold text-blue-300 bg-blue-500/10 px-4 py-2 rounded-full border border-blue-500/20 whitespace-nowrap tracking-wide uppercase">
-                              {edu.honors}
-                            </span>
-                          )}
+                          <div className="flex flex-wrap gap-2 justify-end">
+                            {edu.cumLaude && (
+                              <span className="inline-block text-xs font-bold text-amber-300 bg-amber-500/10 px-4 py-2 rounded-full border border-amber-500/30 whitespace-nowrap tracking-wide uppercase">
+                                {edu.cumLaude}
+                              </span>
+                            )}
+                            {edu.honors && (
+                              <span className="inline-block text-xs font-bold text-blue-300 bg-blue-500/10 px-4 py-2 rounded-full border border-blue-500/20 whitespace-nowrap tracking-wide uppercase">
+                                {edu.honors}
+                              </span>
+                            )}
+                          </div>
                         </div>
 
                         {/* School first (more scannable) */}
@@ -210,39 +239,51 @@ export default function About() {
                 </motion.div>
               )}
 
-              {/* CERTIFICATIONS TAB */}
-              {activeTab === 'certifications' && (
+              {/* TRAINING TAB */}
+              {activeTab === 'training' && (
                 <motion.div
-                  key="certifications"
+                  key="training"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.4 }}
                   className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full"
                 >
-                  {certificationsData.map((cert, index) => (
+                  {trainingData.map((item, index) => (
                     <motion.div
                       key={index}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.4, delay: index * 0.07 }}
+                      transition={{ duration: 0.4, delay: index * 0.1 }}
                       className="relative"
                     >
                       <div className="absolute -inset-2 rounded-[1.6rem] border border-white/[0.04] bg-white/[0.01] pointer-events-none" />
-                      <div className="relative border border-white/10 bg-white/[0.03] backdrop-blur-xl rounded-2xl p-6 hover:border-white/20 transition-all group shadow-xl overflow-hidden">
-                        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/15 to-transparent" />
+                      <div className={`relative border border-white/10 bg-white/[0.03] backdrop-blur-xl rounded-2xl p-7 ${item.borderHover} transition-all overflow-hidden group shadow-2xl h-full flex flex-col gap-5`}>
+                        <div className={`absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent ${item.accentLine} to-transparent`} />
 
-                        {/* Index number watermark */}
-                        <span className="absolute top-4 right-5 font-['Space_Grotesk'] font-black text-4xl text-white/[0.04] select-none leading-none">
-                          {String(index + 1).padStart(2, '0')}
-                        </span>
+                        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border ${item.accentBorder} bg-white/[0.03] self-start`}>
+                          <div className={`w-1.5 h-1.5 rounded-full ${item.dotColor}`} />
+                          <span className="text-xs font-bold uppercase tracking-widest text-slate-300">{item.issuer}</span>
+                        </div>
 
-                        <div className="flex items-start gap-4">
-                          <CheckCircle2 className="w-5 h-5 text-blue-400 opacity-60 group-hover:opacity-100 transition-opacity flex-shrink-0 mt-0.5" />
-                          <div>
-                            <p className="text-sm font-bold text-white group-hover:text-white transition-colors leading-snug mb-1">{cert.title}</p>
-                            <p className="text-xs text-slate-500 font-medium">{cert.subtitle}</p>
+                        <div>
+                          <h3 className="font-['Space_Grotesk'] text-lg font-bold text-white leading-snug mb-3">{item.title}</h3>
+                          <div className="flex items-center gap-2 text-sm text-slate-400">
+                            <Calendar className="w-4 h-4 text-slate-500" />
+                            <span>{item.period}</span>
                           </div>
+                        </div>
+
+                        <div className="h-px w-full bg-white/[0.06]" />
+
+                        <p className="text-sm text-slate-400 leading-relaxed flex-1">{item.description}</p>
+
+                        <div className="flex flex-wrap gap-2">
+                          {item.tags.map((tag, i) => (
+                            <span key={i} className="px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 bg-white/5 border border-white/10">
+                              {tag}
+                            </span>
+                          ))}
                         </div>
                       </div>
                     </motion.div>

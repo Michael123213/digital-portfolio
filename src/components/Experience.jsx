@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform, AnimatePresence } from 'motion/react'
 import { MapPin, Calendar, ExternalLink, ImageIcon, X, ChevronLeft, ChevronRight, ImageOff } from 'lucide-react'
 import { ImageWithFallback } from './ImageWithFallback'
+import ConstellationBackground from './ConstellationBackground'
 
 // ── GALLERY MODAL ──────────────────────────────────────────────────────────────
 function GalleryModal({ isOpen, onClose, photos, title }) {
@@ -59,10 +60,10 @@ function GalleryModal({ isOpen, onClose, photos, title }) {
 const experiences = [
   {
     company: 'Abigail Miller Law Office',
-    role: 'Solo Front-End Developer / UI/UX Designer',
-    location: 'Cebu City, Philippines',
-    period: '2026 – Present',
-    type: 'Full-time',
+    role: 'AI Automation & Web Developer',
+    location: 'millerlawoffice.me',
+    period: 'Early 2026',
+    type: 'Freelance',
     color: 'purple',
     dotColor: 'bg-purple-500',
     dotGlow: 'shadow-[0_0_16px_4px_rgba(139,92,246,0.6)]',
@@ -71,11 +72,13 @@ const experiences = [
     lineColor: 'from-purple-500/60',
     logo: null,
     photos: [],
-    website: 'https://example.com',
+    website: 'https://millerlawoffice.me/',
+    tech: ['Next.js', 'Groq', 'Llama', 'Tailwind CSS', 'Vercel'],
     details: [
-      'Developed responsive interfaces for legal service platforms using Next.js and Tailwind CSS',
-      'Built reusable components for client inquiries and appointment booking',
-      'Integrated AI-assisted features to improve user interaction and service workflows',
+      'Designed, built, and deployed a complete marketing website for a law practice — owned the project end to end from UI/UX design through production deployment',
+      'Engineered an in-browser AI legal assistant powered by Groq/Llama, designed to answer general questions about the firm and its services',
+      'Implemented system-prompt guardrails so the assistant stays within scope and declines to give actual legal advice — addressing a key compliance and liability requirement for a law practice',
+      'Handled the full delivery pipeline: UI/UX design, front-end development, domain/DNS setup, and Vercel deployment',
     ],
   },
   {
@@ -93,6 +96,7 @@ const experiences = [
     logo: null,
     photos: [],
     website: null,
+    tech: ['Network Administration', 'CCTV Systems', 'Hardware Troubleshooting', 'Microsoft Visio'],
     details: [
       'Assisted with network setup and office connectivity support across multiple departments',
       'Installed and configured CCTV systems for security monitoring',
@@ -127,8 +131,8 @@ function TimelineCard({ exp, index, onOpenModal }) {
         transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1], delay: 0.1 }}
         className="relative flex-1 mb-16"
       >
-        <div className="absolute -inset-2 rounded-[2.2rem] border border-white/[0.04] bg-white/[0.01] pointer-events-none" />
-        <div className="relative rounded-[2rem] bg-white/[0.03] backdrop-blur-xl border border-white/10 overflow-hidden shadow-2xl">
+        <div className="absolute -inset-2 rounded-[2.2rem] border border-white/[0.06] bg-white/[0.02] pointer-events-none" />
+        <div className="relative rounded-[2rem] bg-white/[0.05] backdrop-blur-xl border border-white/[0.12] overflow-hidden shadow-2xl">
           {/* Top accent line */}
           <div className={`h-px w-full bg-gradient-to-r ${exp.lineColor} to-transparent`} />
 
@@ -187,6 +191,17 @@ function TimelineCard({ exp, index, onOpenModal }) {
               ))}
             </ul>
 
+            {/* Tech stack */}
+            {exp.tech && exp.tech.length > 0 && (
+              <div className="flex flex-wrap gap-2 mb-6">
+                {exp.tech.map((tag, i) => (
+                  <span key={i} className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-white/5 border border-white/10">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+
             {/* Action buttons */}
             <div className="flex flex-wrap gap-3">
               {exp.photos && exp.photos.length > 0 && (
@@ -237,8 +252,16 @@ export default function Experience() {
     <section
       id="experience"
       ref={sectionRef}
-      className="relative bg-[#0a0a0f] px-6 py-32 md:py-40 snap-start scroll-mt-0"
+      className="relative bg-[#0a0a0f] px-6 py-32 md:py-40 snap-start scroll-mt-0 overflow-hidden"
+      style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px)', backgroundSize: '32px 32px' }}
     >
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/3 left-1/4 w-[700px] h-[700px] rounded-full bg-purple-600/[0.06] blur-[150px]" />
+        <div className="absolute bottom-1/4 right-1/3 w-[500px] h-[500px] rounded-full bg-blue-600/[0.05] blur-[130px]" />
+      </div>
+      <div className="absolute inset-0 pointer-events-none">
+        <ConstellationBackground density="sparse" showMeteors={false} showLines={true} lineColor="192, 132, 252" opacity={0.25} />
+      </div>
       <div className="relative mx-auto max-w-5xl">
 
         {/* Section header */}
@@ -264,7 +287,7 @@ export default function Experience() {
         {/* Timeline container */}
         <div className="relative">
           {/* Vertical line */}
-          <div className="absolute left-[7px] top-10 bottom-16 w-px bg-white/[0.06] overflow-hidden">
+          <div className="absolute left-[7px] top-10 bottom-16 w-px bg-white/[0.10] overflow-hidden">
             <motion.div
               style={{ scaleY: lineScaleY, originY: 0 }}
               className="w-full h-full bg-gradient-to-b from-purple-500/80 via-blue-500/60 to-transparent"

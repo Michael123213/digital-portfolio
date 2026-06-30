@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react'
 import { X, ExternalLink, Github, Clock, Users, ImageOff } from 'lucide-react'
 import { ImageWithFallback } from './ImageWithFallback'
 import { projects } from '../data/projects'
+import ConstellationBackground from './ConstellationBackground'
 
 
 
@@ -78,6 +79,25 @@ function ProjectModal({ project, onClose }) {
             </>
           )}
 
+          {project.videos && project.videos.length > 0 && (
+            <>
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">Videos</p>
+              <div className={`grid gap-4 mb-10 ${project.videos.length > 1 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'}`}>
+                {project.videos.map((src, i) => (
+                  <div key={i} className="rounded-xl overflow-hidden border border-white/10 bg-black aspect-video">
+                    <iframe
+                      src={src}
+                      className="w-full h-full"
+                      allow="autoplay"
+                      allowFullScreen
+                      title={`${project.title} video ${i + 1}`}
+                    />
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+
           <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">Tech Stack</p>
           <div className="flex flex-wrap gap-2 mb-10">
             {project.tech?.map((tag, i) => (
@@ -109,7 +129,15 @@ export default function Projects() {
   const [selected, setSelected] = useState(null)
 
   return (
-    <section id="projects" className="relative bg-[#050508] px-6 py-32 md:py-40 snap-start scroll-mt-0">
+    <section id="projects" className="relative bg-[#050508] px-6 py-32 md:py-40 snap-start scroll-mt-0 overflow-hidden"
+      style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '28px 28px' }}>
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/4 right-1/4 w-[800px] h-[800px] rounded-full bg-blue-600/[0.06] blur-[160px]" />
+        <div className="absolute bottom-1/3 left-1/5 w-[500px] h-[500px] rounded-full bg-purple-600/[0.05] blur-[120px]" />
+      </div>
+      <div className="absolute inset-0 pointer-events-none">
+        <ConstellationBackground density="sparse" showMeteors={false} showLines={true} lineColor="147, 197, 253" opacity={0.28} />
+      </div>
       <div className="relative mx-auto max-w-6xl">
 
         {/* Header */}
@@ -145,20 +173,20 @@ export default function Projects() {
               {/* Giant Watermark Number */}
               <div
                 className="absolute -top-10 -left-4 font-['Space_Grotesk'] font-black leading-none select-none pointer-events-none z-0"
-                style={{ fontSize: 'clamp(6rem, 12vw, 10rem)', color: 'rgba(255,255,255,0.035)' }}
+                style={{ fontSize: 'clamp(6rem, 12vw, 10rem)', color: 'rgba(255,255,255,0.055)' }}
               >
                 {project.number}
               </div>
 
               {/* Ghost border */}
-              <div className="absolute -inset-2 rounded-[2rem] border border-white/[0.04] bg-white/[0.01] pointer-events-none z-0" />
+              <div className="absolute -inset-2 rounded-[2rem] border border-white/[0.06] bg-white/[0.02] pointer-events-none z-0" />
 
               {/* Card */}
               <motion.div
                 layoutId={`card-${project.id}`}
                 onClick={() => setSelected(project)}
                 whileHover={{ scale: 1.03, y: -8, transition: { duration: 0.35, ease: [0.19, 1, 0.22, 1] } }}
-                className="relative z-10 rounded-[1.75rem] bg-white/[0.03] backdrop-blur-xl border border-white/10 overflow-hidden shadow-2xl cursor-pointer hover:border-white/20 transition-colors"
+                className="relative z-10 rounded-[1.75rem] bg-white/[0.05] backdrop-blur-xl border border-white/[0.12] overflow-hidden shadow-2xl cursor-pointer hover:border-white/25 transition-colors"
               >
                 {/* Image */}
                 <div className="relative h-52 overflow-hidden">
