@@ -7,7 +7,7 @@ export default function Education() {
       degree: "Bachelor of Science in Computer Engineering",
       school: "Cebu Institute of Technology – University",
       period: "2022 - 2026",
-      honors: "DOST-SEI Scholar",
+      honors: "Cum Laude · DOST-SEI Scholar",
       description: "Specialized in Network Infrastructure, IoT Systems, and Software Development. Recognized for academic excellence and research contributions in embedded systems and smart technologies."
     }
   ]

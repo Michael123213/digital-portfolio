@@ -1,17 +1,17 @@
-export const projects = [
+﻿export const projects = [
   {
     id: 'ai-smart-recycling',
     number: '01',
-    category: 'THESIS PROJECT',
-    title: 'Smart PET Plastic Recycling & Extrusion System',
-    role: 'Team Lead & ML/Firmware Developer',
+    category: 'IOT & COMPUTER VISION INTEGRATION',
+    title: 'PARecycle — AI-Integrated Smart Recycling System',
+    role: 'Lead Hardware-Software Engineer & System Architect',
     image: 'https://lh3.googleusercontent.com/d/1CbGLCUCdVSYJoG-YzYi1Y_KSKvYSiqJ0',
     videos: [
       'https://drive.google.com/file/d/1dpauwf0Oo5P__Lls3qG43bV3oRPMHIer/preview',
       'https://drive.google.com/file/d/19jCUGmsERn8YqDpvoAaVWEhJ9roOgJos/preview',
     ],
     overview:
-      'An end-to-end automated system that identifies, sorts, and recycles PET plastic into reusable rPET filament — built as a capstone thesis at Cebu Institute of Technology – University with Team PAR. The system combines computer vision, embedded control, and a web-based operator interface to automate what is normally a manual, labor-intensive process.',
+      'Engineered a smart recycling unit that validates PET plastic bottles using lightweight AI image recognition before triggering automated shredding and extrusion mechanisms. Integrated real-time IoT monitoring for operational status and fill levels, and secured incubation support under Silliman University SINERGY TBI after a successful capstone defense.',
     problem:
       'PET plastic sorting and recycling is largely manual and labor-intensive, making it difficult to scale. Inconsistent sorting leads to contaminated batches that cannot be cleanly extruded into reusable filament.',
     solution:
@@ -22,6 +22,7 @@ export const projects = [
       'Developed dual-zone PID firmware on ESP32 for a 200W heating-barrel extruder — independently holding 215 °C and 255 °C with a three-layer safety safeguard system',
       'Designed the operator dashboard UI/UX and overall system workflow',
       'Full pipeline: CV sorting → servo-actuated gate routing → dual-zone PID extrusion → gravity-fed, water-quenched rPET filament output',
+      'Secured incubator support under Silliman University SINERGY Technology Business Incubator (TBI) post-defense',
     ],
     tech: ['YOLOv8', 'Roboflow', 'NCNN', 'Raspberry Pi 4', 'ESP32', 'Embedded C/C++', 'PID Control', 'Google Colab', 'FastAPI', 'SvelteKit'],
     duration: '2026',
@@ -30,12 +31,12 @@ export const projects = [
   {
     id: 'komfy-library',
     number: '02',
-    category: 'WEB DEVELOPMENT',
-    title: 'KOZY — Library Management System',
-    role: 'Frontend Developer & QA',
+    category: 'AI WORKFLOW AUTOMATION',
+    title: 'Zero-Touch E-Certificate & Data Cleaning Pipeline',
+    role: 'Automation Developer & SK Councilor',
     image: 'https://lh3.googleusercontent.com/d/1VF2qcLkltcgqBJrs_xdNLj1lrcx1cRCs',
     overview:
-      'A multi-role library management web app built during the Alliance PH Jumpstart Program at Alliance Software Inc. KOZY handles the full library lifecycle — browse, borrow, review, and recommendations for patrons; catalog management and analytics for admins — built on a layered ASP.NET architecture.',
+      'Built an automated credentialing pipeline for council-hosted community seminars. The workflow uses AI text processing to clean attendee input, correct capitalization and typos, dynamically generate PDF certificates, and deliver them by email after form submission.',
     problem:
       'Library systems often have clunky, hard-to-maintain interfaces with no clear separation between patron and admin flows. The team needed a well-structured, role-based web app that could handle the full borrow lifecycle and be tested thoroughly across every user role.',
     solution:
@@ -47,20 +48,20 @@ export const projects = [
       'Built select interactive components in React alongside the Razor/MVC stack',
       'QA across role-based access, the full borrow → overdue → return lifecycle, uploads, pagination, and multi-field search',
     ],
-    tech: ['ASP.NET Razor', 'ASP.NET MVC', 'Bootstrap 5', 'jQuery', 'React', 'Toastr.js', 'jQuery Validate'],
+    tech: ['Activepieces', 'n8n', 'AI Text Processing', 'Webhooks', 'Mail APIs', 'PDF Generation'],
     duration: '2026',
     team: 'Alliance PH Jumpstart Program',
   },
   {
     id: 'rural-health-records',
     number: '03',
-    category: 'WEB DEVELOPMENT',
-    title: 'Rural Health Medical Records System',
-    role: 'Head of UI Design & Front-End Developer',
+    category: 'SOCIAL MEDIA MANAGEMENT & VISUAL DESIGN',
+    title: 'SK San Sebastian Public Engagement & Digital Campaigns',
+    role: 'Social Media Manager & SK Councilor',
     image:
       'https://images.unsplash.com/photo-1767449441925-737379bc2c4d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtZWRpY2FsJTIwaGVhbHRoY2FyZSUyMGRhc2hib2FyZCUyMGludGVyZmFjZXxlbnwxfHx8fDE3NzI3OTU2MTN8MA&ixlib=rb-4.1.0&q=80&w=1080',
     overview:
-      'A web-based electronic health records (EHR) platform built for a rural health unit in Quezon Province. It digitizes patient registration, consultation history, prescription tracking, and immunization records — replacing a decades-old paper filing system.',
+      'Directed visual layouts and authored AI-assisted campaign copy for official youth council announcements, local sports festivals, environmental initiatives, and youth assembly programs.',
     problem:
       'The health unit managed thousands of paper records, making it difficult to retrieve patient history quickly during consultations and impossible to generate barangay-level health statistics for DOH reporting.',
     solution:
@@ -72,7 +73,7 @@ export const projects = [
       'Immunization tracker with overdue-alert flagging',
       'Fully responsive — works on the clinic\'s older tablet hardware',
     ],
-    tech: ['React', 'Laravel', 'MySQL', 'Tailwind CSS', 'PHP', 'Figma'],
+    tech: ['Canva', 'Generative AI', 'Prompt Engineering', 'Social Media Analytics'],
     duration: '6 months',
     team: '5 members',
   },

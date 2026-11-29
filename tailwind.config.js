@@ -11,8 +11,8 @@ export default {
       },
       colors: {
         // Custom color tokens from design system
-        'bg-primary': '#000000',
-        'bg-secondary': '#0a0a0a',
+        'bg-primary': '#11183f',
+        'bg-secondary': '#171d4a',
       },
       animation: {
         'shimmer': 'shimmer 2s ease-in-out',

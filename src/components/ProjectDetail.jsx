@@ -25,11 +25,11 @@ export default function ProjectDetail() {
 
   if (!project) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#080808] text-white">
+      <div className="flex min-h-screen items-center justify-center bg-[#070914] text-white">
         <div className="text-center">
           <p className="mb-6 text-slate-400">Project not found.</p>
           <button
-            onClick={() => navigate('/', { state: { scrollTo: 'projects' } })}
+            onClick={() => navigate('/', { state: { tab: 'work' } })}
             className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300"
           >
             <ArrowLeft className="h-4 w-4" /> Back to portfolio
@@ -44,7 +44,8 @@ export default function ProjectDetail() {
   const nextProject = projects[currentIndex + 1] ?? null
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white">
+    <div className="relative min-h-screen bg-[#070914] text-white overflow-x-hidden">`n      {/* Ambient Overhead Light */}
+      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[1400px] h-[550px] bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(56,189,248,0.25),rgba(147,51,234,0.18),transparent_70%)] pointer-events-none z-0" />
       {/* ── Hero ─────────────────────────────────────────────── */}
       <div className="relative h-[70vh] min-h-[480px] overflow-hidden">
         <ImageWithFallback
@@ -60,7 +61,7 @@ export default function ProjectDetail() {
           initial={{ opacity: 0, x: -16 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
-          onClick={() => navigate('/', { state: { scrollTo: 'projects' } })}
+          onClick={() => navigate('/', { state: { tab: 'work' } })}
           className="absolute left-6 top-6 inline-flex items-center gap-2 rounded-full border border-slate-700/60 bg-black/50 px-5 py-2.5 text-sm font-semibold text-slate-300 backdrop-blur-md transition-all hover:border-slate-500 hover:bg-black/70 hover:text-white md:left-10 md:top-8"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -153,7 +154,7 @@ export default function ProjectDetail() {
             whileInView="show"
             viewport={{ once: true }}
             custom={0}
-            className="rounded-2xl border border-red-500/40 bg-red-950/50 p-8"
+            className="rounded-2xl border border-red-500/40 bg-red-950/30 backdrop-blur-xl p-8 shadow-[0_10px_35px_rgba(239,68,68,0.15)] rounded-2xl"
           >
             <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-red-300">
               The Problem
@@ -167,7 +168,7 @@ export default function ProjectDetail() {
             whileInView="show"
             viewport={{ once: true }}
             custom={1}
-            className="rounded-2xl border border-blue-500/40 bg-blue-950/50 p-8"
+            className="rounded-2xl border border-sky-400/40 bg-sky-950/30 backdrop-blur-xl p-8 shadow-[0_10px_35px_rgba(56,189,248,0.15)] rounded-2xl"
           >
             <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-blue-300">
               The Solution
@@ -207,7 +208,7 @@ export default function ProjectDetail() {
                 whileInView="show"
                 viewport={{ once: true }}
                 custom={i * 0.4}
-                className="rounded-xl border border-slate-600 bg-slate-800 px-5 py-2.5 text-sm font-semibold text-white"
+                className="rounded-xl border border-white/20 bg-slate-900/80 backdrop-blur-md px-5 py-2.5 text-sm font-semibold text-slate-100 shadow-sm"
               >
                 {t}
               </motion.span>

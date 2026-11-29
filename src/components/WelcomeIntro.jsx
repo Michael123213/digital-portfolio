@@ -8,17 +8,16 @@ export default function WelcomeIntro({ onComplete }) {
 
   useEffect(() => {
     const sequence = async () => {
-      // Extended timing: 0.5s initial + (7 letters * 0.15s) + 2.0s hold = 3.55s
-      await new Promise(resolve => setTimeout(resolve, 3550))
-      
-      // Elegant fade out with scale
+      // 1.8s total — letters finish ~1.55s, short hold then out
+      await new Promise(resolve => setTimeout(resolve, 1800))
+
+      // Quick fade out
       await animate(
-        scope.current, 
-        { opacity: 0, scale: 1.05 }, 
-        { duration: 1.2, ease: [0.19, 1, 0.22, 1] }
+        scope.current,
+        { opacity: 0, scale: 1.03 },
+        { duration: 0.5, ease: [0.19, 1, 0.22, 1] }
       )
-      
-      // Notify parent
+
       if (onComplete) onComplete()
     }
 
@@ -27,9 +26,9 @@ export default function WelcomeIntro({ onComplete }) {
 
   const handleSkip = async () => {
     await animate(
-      scope.current, 
-      { opacity: 0, scale: 1.05 }, 
-      { duration: 0.4, ease: [0.19, 1, 0.22, 1] }
+      scope.current,
+      { opacity: 0, scale: 1.03 },
+      { duration: 0.3, ease: [0.19, 1, 0.22, 1] }
     )
     if (onComplete) onComplete()
   }
@@ -37,37 +36,37 @@ export default function WelcomeIntro({ onComplete }) {
   return (
     <motion.div
       ref={scope}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-b from-[#0a0a0f] via-[#0f0f16] to-[#0a0a0f] overflow-hidden cursor-pointer"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-b from-[#090e24] via-[#070914] to-[#070913] overflow-hidden cursor-pointer"
       initial={{ opacity: 1, scale: 1 }}
       onClick={handleSkip}
     >
-      {/* Constellation atmosphere - very subtle and elegant */}
-      <ConstellationBackground density="sparse" showMeteors={false} opacity={0.2} />
+      {/* Constellation atmosphere */}
+      <ConstellationBackground density="sparse" showMeteors={false} opacity={0.35} />
 
-      {/* Layered ambient glow - more sophisticated */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-blue-500/[0.06] rounded-full blur-[200px]" />
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-400/[0.04] rounded-full blur-[150px]" />
-      
-      {/* Subtle radial vignette */}
+      {/* Layered radiant ambient glow */}
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[800px] bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.3)_0%,rgba(147,51,234,0.22)_45%,transparent_70%)] blur-[110px]" />
+      <div className="absolute top-1/3 left-1/2 transform -translate-x-1/2 w-[700px] h-[350px] bg-cyan-400/[0.22] rounded-full blur-[110px]" />
+
+      {/* Subtle illuminated bloom */}
       <div className="absolute inset-0" style={{
-        background: 'radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.4) 80%)'
+        background: 'radial-gradient(circle at center, transparent 30%, rgba(7,9,19,0.5) 85%)'
       }} />
 
       {/* Premium light rays */}
-      <motion.div 
-        className="absolute inset-0 opacity-[0.02]"
+      <motion.div
+        className="absolute inset-0 opacity-[0.05]"
         initial={{ opacity: 0 }}
-        animate={{ opacity: 0.02 }}
+        animate={{ opacity: 0.05 }}
         transition={{ duration: 2, delay: 0.5 }}
       >
-        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-px h-full bg-gradient-to-b from-white/20 via-white/5 to-transparent" />
-        <div className="absolute top-1/2 left-0 transform -translate-y-1/2 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-px h-full bg-gradient-to-b from-cyan-400 via-white/10 to-transparent shadow-[0_0_15px_rgba(56,189,248,0.8)]" />
+        <div className="absolute top-1/2 left-0 transform -translate-y-1/2 w-full h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent shadow-[0_0_15px_rgba(56,189,248,0.8)]" />
       </motion.div>
 
-      {/* Centered text container with refined spacing */}
+      {/* Centered text container */}
       <div className="relative z-10">
         {/* Top ornamental detail */}
-        <motion.div 
+        <motion.div
           className="flex items-center justify-center gap-3 mb-16"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -84,28 +83,28 @@ export default function WelcomeIntro({ onComplete }) {
             <motion.div
               key={index}
               className="relative"
-              initial={{ 
+              initial={{
                 opacity: 0,
                 scale: 0.3,
                 filter: 'blur(20px)',
                 y: 40
               }}
-              animate={{ 
+              animate={{
                 opacity: 1,
                 scale: 1,
                 filter: 'blur(0px)',
                 y: 0
               }}
               transition={{
-                duration: 1.2,
-                delay: index * 0.15 + 0.5,
+                duration: 0.8,
+                delay: index * 0.1 + 0.3,
                 ease: [0.19, 1, 0.22, 1],
               }}
             >
               {/* Premium letter with layered effects */}
               <div className="relative">
                 {/* Main letter */}
-                <span 
+                <span
                   className="relative block text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] font-bold text-white tracking-tighter"
                   style={{
                     fontFamily: 'Space Grotesk',
@@ -128,8 +127,8 @@ export default function WelcomeIntro({ onComplete }) {
                   initial={{ x: '-200%' }}
                   animate={{ x: '200%' }}
                   transition={{
-                    duration: 1.5,
-                    delay: index * 0.15 + 1.5,
+                    duration: 1.0,
+                    delay: index * 0.1 + 0.9,
                     ease: 'easeInOut',
                   }}
                 />
@@ -147,14 +146,14 @@ export default function WelcomeIntro({ onComplete }) {
                   scale: [0.9, 1, 0.95, 1, 0.9]
                 }}
                 transition={{
-                  duration: 2.5,
-                  delay: index * 0.15 + 1.2,
+                  duration: 1.5,
+                  delay: index * 0.1 + 0.8,
                   ease: 'easeInOut',
                 }}
               />
 
               {/* Letter base shadow */}
-              <div 
+              <div
                 className="absolute -inset-2 -z-20 blur-2xl opacity-40"
                 style={{
                   background: 'radial-gradient(ellipse, rgba(59, 130, 246, 0.4) 0%, transparent 60%)'
@@ -165,11 +164,11 @@ export default function WelcomeIntro({ onComplete }) {
         </div>
 
         {/* Bottom ornamental detail */}
-        <motion.div 
+        <motion.div
           className="flex items-center justify-center gap-3 mt-16"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, delay: 2.2, ease: [0.19, 1, 0.22, 1] }}
+          transition={{ duration: 0.8, delay: 1.2, ease: [0.19, 1, 0.22, 1] }}
         >
           <div className="w-12 h-px bg-gradient-to-r from-transparent to-slate-600/40" />
           <div className="w-1.5 h-1.5 bg-blue-400/40 rounded-full" />
@@ -181,7 +180,7 @@ export default function WelcomeIntro({ onComplete }) {
           className="text-center mt-12"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 2.8, ease: [0.19, 1, 0.22, 1] }}
+          transition={{ duration: 0.8, delay: 1.4, ease: [0.19, 1, 0.22, 1] }}
         >
           <p className="text-slate-500 text-sm tracking-[0.4em] uppercase font-semibold">
             Engineering Excellence
@@ -189,36 +188,11 @@ export default function WelcomeIntro({ onComplete }) {
         </motion.div>
       </div>
 
-      {/* Premium bottom indicator - breath timing */}
-      <motion.div 
-        className="absolute bottom-24 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-4"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.2, delay: 2.5, ease: [0.19, 1, 0.22, 1] }}
-      >
-        <div className="w-20 h-px bg-gradient-to-r from-transparent via-blue-400/40 to-transparent" />
-        
-        {/* Animated breathing dot */}
-        <motion.div
-          className="w-2 h-2 bg-blue-400/60 rounded-full shadow-lg shadow-blue-500/50"
-          animate={{
-            opacity: [0.3, 1, 0.3],
-            scale: [0.8, 1.2, 0.8]
-          }}
-          transition={{
-            duration: 2,
-            repeat: 1,
-            ease: 'easeInOut',
-            delay: 0.5
-          }}
-        />
-      </motion.div>
-
       {/* Luxury corner accents */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1.5, delay: 1 }}
+        transition={{ duration: 1, delay: 0.4 }}
       >
         <div className="absolute top-8 left-8 w-20 h-20 border-l border-t border-slate-800/30" />
         <div className="absolute top-8 right-8 w-20 h-20 border-r border-t border-slate-800/30" />
@@ -226,15 +200,17 @@ export default function WelcomeIntro({ onComplete }) {
         <div className="absolute bottom-8 right-8 w-20 h-20 border-r border-b border-slate-800/30" />
       </motion.div>
 
-      {/* Skip Hint */}
-      <motion.div 
-        className="absolute bottom-8 right-8 text-slate-500 text-xs tracking-widest uppercase"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.6 }}
-        transition={{ duration: 1, delay: 1 }}
+      {/* Prominent Skip Button — top center, always visible */}
+      <motion.button
+        onClick={handleSkip}
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.5 }}
+        className="absolute top-8 left-1/2 -translate-x-1/2 flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-white text-sm font-semibold hover:bg-white/20 transition-all z-50"
       >
-        Click anywhere to skip
-      </motion.div>
+        Skip
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+      </motion.button>
     </motion.div>
   )
 }
